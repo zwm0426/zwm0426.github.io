@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ArrowLeft } from 'lucide-react';
+import mentoringEn from '../../data/mentoring.json';
+import mentoringZh from '../../data/zh/mentoring.json';
+import { ui } from '../../i18n/ui';
+import { getLocaleStaticPaths, withLocalePath, type Locale } from '../../i18n/routing';
+
+export const getStaticPaths = getLocaleStaticPaths;
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = ui[locale];
+const mentoring = locale === 'zh' ? mentoringZh : mentoringEn;
+---
+
+<BaseLayout locale={locale} title={mentoring.title} metaTitle={mentoring.metaTitle} description={mentoring.description}>
+  <div class="pt-32 pb-24 px-6 min-h-screen bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-16">
+        <a href={withLocalePath('/', locale)} class="inline-flex items-center text-sm font-medium text-zinc-500 hover:text-zinc-900 transition-colors mb-8 group">
+          <ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform" aria-hidden="true" /> {copy.backHome}
+        </a>
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-zinc-900 mb-6">{mentoring.title}</h1>
+        <p class="text-xl text-zinc-500 max-w-3xl">{mentoring.subtitle}</p>
+        <div class="h-1 bg-zinc-900 w-20 mt-8" />
+      </div>
+
+      <div class="prose prose-zinc prose-lg max-w-none prose-headings:text-zinc-900 prose-headings:font-bold prose-p:text-zinc-600">
+        <h2>{mentoring.philosophy.title}</h2>
+        {mentoring.philosophy.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <p class="mt-12 text-right text-base leading-7 text-zinc-600">
+        {mentoring.signature.map((line) => <span class="block">{line}</span>)}
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -106,17 +106,18 @@ const Navbar = ({
         isScrolled || !isHomePath || isMenuOpen ? 'bg-white/80 backdrop-blur-md border-b border-zinc-200 py-4' : 'bg-transparent py-6'
       }`}>
         <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
-          <a href={homeHref} className="text-xl font-semibold tracking-tight text-zinc-900">
+          <a href={homeHref} className="shrink-0 whitespace-nowrap text-xl font-semibold tracking-tight text-zinc-900">
             {brand}
           </a>
           
           <div className="hidden lg:flex items-center gap-6">
-            <div className="flex items-center gap-7">
+            <div className="flex items-center gap-5 xl:gap-7 whitespace-nowrap">
               {navigation.map((link) => (
                 getLinkType(link) === 'route' ? (
                   <a
                     key={link.label}
                     href={link.href}
+                    aria-current={isRouteActive(link.href) ? 'page' : undefined}
                     className={`text-sm font-medium transition-colors ${
                       isRouteActive(link.href) ? 'text-zinc-900' : 'text-zinc-600 hover:text-zinc-900'
                     }`}
@@ -141,7 +142,7 @@ const Navbar = ({
           <div className="lg:hidden">
              <button 
                onClick={() => setIsMenuOpen(!isMenuOpen)} 
-               className="text-zinc-900 p-2 focus:outline-none"
+               className="text-zinc-900 p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
                aria-label={isMenuOpen ? closeMenuAriaLabel : openMenuAriaLabel}
                aria-expanded={isMenuOpen}
              >
@@ -153,7 +154,7 @@ const Navbar = ({
         <div
           aria-hidden={!isMenuOpen}
           inert={!isMenuOpen}
-          className={`lg:hidden absolute top-full left-0 right-0 bg-white border-b border-zinc-200 shadow-xl transition-all duration-300 origin-top ${
+          className={`lg:hidden absolute top-full left-0 right-0 max-h-[calc(100dvh-5rem)] overflow-y-auto bg-white border-b border-zinc-200 shadow-xl transition-all duration-300 origin-top ${
           isMenuOpen ? 'scale-y-100 opacity-100' : 'scale-y-0 opacity-0 pointer-events-none'
         }`}
         >
@@ -162,6 +163,7 @@ const Navbar = ({
               <a
                 key={link.label}
                 href={link.href}
+                aria-current={isRouteActive(link.href) ? 'page' : undefined}
                 onClick={(e) => {
                   if (getLinkType(link) === 'hash') handleHashClick(e, link.href);
                   setIsMenuOpen(false);
