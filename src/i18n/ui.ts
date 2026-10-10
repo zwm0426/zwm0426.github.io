@@ -80,7 +80,7 @@ export const ui: Record<Locale, UiCopy> = {
     news: {
       title: 'News',
       description: 'A complete timeline of my professional journey and updates.',
-      dateLocale: 'en',
+      dateLocale: 'en-SG',
     },
     projects: {
       title: 'Projects',

@@ -5,7 +5,7 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
 export const documentLanguage: Record<Locale, string> = {
-  en: 'en',
+  en: 'en-SG',
   zh: 'zh-CN',
 };
 
