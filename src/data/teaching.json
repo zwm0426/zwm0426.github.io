@@ -72,6 +72,11 @@
           "title": "ME3500J - Design & Manufacturing II (2025 Summer)",
           "institution": "UMich-SJTU Joint Institute",
           "role": "Guest Instructor for Mechatronics Lab."
+        },
+        {
+          "title": "SET4501G - Innovate Research Practice II (2026 Fall)",
+          "institution": "Global Institute of Future Technology",
+          "role": "Guest Instructor for Scientific Data Visualization."
         }
       ]
     }
@@ -93,6 +98,16 @@
   "fullRecord": {
     "title": "Full Teaching Record",
     "terms": [
+      {
+        "term": "2026 Fall",
+        "courses": [
+          {
+            "code": "SET4501G",
+            "title": "Innovate Research Practice II",
+            "note": "Guest Instructor for Scientific Data Visualization, Global Institute of Future Technology"
+          }
+        ]
+      },
       {
         "term": "2025 Fall",
         "courses": [
